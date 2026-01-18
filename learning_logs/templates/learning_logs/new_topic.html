@@ -1,0 +1,10 @@
+{% extends "learning_logs/base.html" %}
+{% block content %}
+   <p>添加主题:</p>
+<from action="{% url 'learning_logs:new_topic'}" method='post'>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button name ="submit">添加</button>
+</from>
+
+{% endblock content %}

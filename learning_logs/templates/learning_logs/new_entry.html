@@ -1,0 +1,9 @@
+{% extends "learning_logs/base.html" %}
+{% block centent %}
+<p><a href="{% url 'learning_logs:topic' topic.id %}">{{topic}}</a></p>
+<p>Add a new entry:</p>
+<from action="{% url 'learning_logs' topic.id %}" method='post'>
+    {% csrf_token %}
+    {{ from.as_p }}
+<button name="submit">add Entry</button></from>
+{% endblock centent %}
